@@ -57,9 +57,9 @@
     /* ═══ DISPLAY AREA ═══ */
     .display-area {
       flex-shrink: 0;
-      height:25vh;
-      min-height: 110px;
-      max-height: 180px;
+      height:35vh;
+      min-height: 120px;
+      max-height: 200px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -499,9 +499,9 @@
 </head>
 <body>
  <!-- ইনস্টল এলার্ট শুরু -->
- <div id="installContainer" style="display:none; text-align:center; padding:15px; background:#00d2ff; color:#000; font-weight:bold; cursor:pointer; position:fixed; top:0; width:100%; z-index:9999;">
+<!-- <div id="installContainer" style="display:none; text-align:center; padding:15px; background:#00d2ff; color:#000; font-weight:bold; cursor:pointer; position:fixed; top:0; width:100%; z-index:9999;">
   📱 অ্যাপটি ডাউনলোড করুন (ইন্সটল করুন)
-</div>
+</div> -->
 <div class="app-container">
   <!-- DISPLAY AREA -->
   <div class="display-area">
@@ -1844,7 +1844,7 @@ function solveSimul() {
 }
 
   // ইনস্টল এলার্ট 
-  let deferredPrompt;
+/*  let deferredPrompt;
 
   window.addEventListener('beforeinstallprompt', (e) => {
     // ব্রাউজারের অটোমেটিক প্রম্পট আটকে দিলাম
@@ -1864,7 +1864,7 @@ function solveSimul() {
         deferredPrompt = null;
       });
     }
-  });
+  }); */
  // Initialize on load
   window.onload = init;             
 </script>
