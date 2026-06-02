@@ -476,6 +476,32 @@
    all-btn {
      margin-bottom:
    }
+    /* install and cancel button control */
+    #installScreen{
+  position:fixed;
+  inset:0;
+  background:#121212;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  z-index:99999;
+}
+
+#installScreen button{
+  width:220px;
+  height:55px;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+#installBtn{
+  background:#00d2ff;
+  color:#000;
+}
     @media (max-height: 600px) {
       .display-area { height: 18vh; min-height: 100px; }
       .keypad { gap: 3px; padding: 4px 5px; }
@@ -486,6 +512,7 @@
   -webkit-user-select: none; /* Safari */
   user-select: none; /* Standard syntax */
 } 
+
 @media (max-width: 320px) {
   .btn { font-size: clamp(14px, 4vw, 18px); } /* ছোট স্ক্রিনেও ফন্ট বড় রাখা হলো */
   .btn.eq { font-size: clamp(16px, 5vw, 20px); }
@@ -498,11 +525,12 @@
   </style>
 </head>
 <body>
- <!-- ইনস্টল এলার্ট শুরু -->
-<!-- <div id="installContainer" style="display:none; text-align:center; padding:15px; background:#00d2ff; color:#000; font-weight:bold; cursor:pointer; position:fixed; top:0; width:100%; z-index:9999;">
-  📱 অ্যাপটি ডাউনলোড করুন (ইন্সটল করুন)
-</div> -->
-<div class="app-container">
+<div id="installScreen">
+  <button id="installBtn">Install</button>
+  <button onclick="cancelInstall()">Cancel</button>
+</div>
+
+<div class="app-container" id="calculatorApp" style="display:none;">
   <!-- DISPLAY AREA -->
   <div class="display-area">
     <div class="menu-wrapper">
@@ -1842,31 +1870,60 @@ function solveSimul() {
         showToast("সমাধান সম্ভব নয় (সমীকরণগুলো সমান্তরাল বা ভুল)");
     }
 }
+  // install and cancel button and her function control 
+  let deferredPrompt;
 
-  // ইনস্টল এলার্ট 
-/*  let deferredPrompt;
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    // ব্রাউজারের অটোমেটিক প্রম্পট আটকে দিলাম
+window.addEventListener('beforeinstallprompt', (e)=>{
     e.preventDefault();
     deferredPrompt = e;
-    // বাটনটি ইউজারকে দেখালাম
-    document.getElementById('installContainer').style.display = 'block';
-  });
 
-  document.getElementById('installContainer').addEventListener('click', () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then((choiceResult) => {
-        if (choiceResult.outcome === 'accepted') {
-          console.log('User accepted');
-        }
-        deferredPrompt = null;
-      });
+    if(!localStorage.getItem("appInstalled")){
+        document.getElementById("installScreen").style.display="flex";
+        document.getElementById("calculatorApp").style.display="none";
     }
-  }); */
- // Initialize on load
-  window.onload = init;             
+});
+
+document.getElementById("installBtn").addEventListener("click", async ()=>{
+
+    if(!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    const choice = await deferredPrompt.userChoice;
+
+    if(choice.outcome === "accepted"){
+
+        localStorage.setItem("appInstalled","yes");
+
+        document.getElementById("installScreen").style.display="none";
+        document.getElementById("calculatorApp").style.display="flex";
+
+        init();
+    }
+});
+
+function cancelInstall(){
+    document.getElementById("installScreen").innerHTML =
+    "<h2 style='color:white'>App install required</h2>";
+}
+
+window.addEventListener("appinstalled", ()=>{
+    localStorage.setItem("appInstalled","yes");
+});
+
+  // and her
+  window.onload = () => {
+
+    if(localStorage.getItem("appInstalled")){
+        document.getElementById("installScreen").style.display="none";
+        document.getElementById("calculatorApp").style.display="flex";
+        init();
+    }else{
+        document.getElementById("installScreen").style.display="flex";
+        document.getElementById("calculatorApp").style.display="none";
+    }
+
+};
 </script>
 </body>
   </html>
