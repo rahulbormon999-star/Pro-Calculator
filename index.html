@@ -1876,11 +1876,6 @@ function solveSimul() {
 window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
-
-    if (!localStorage.getItem("appInstalled")) {
-        document.getElementById("installScreen").style.display = "flex";
-        document.getElementById("calculatorApp").style.display = "none";
-    }
 });
 
 document.getElementById("installBtn").addEventListener("click", async () => {
@@ -1911,11 +1906,11 @@ window.addEventListener("appinstalled", () => {
 
 window.onload = () => {
 
-    const installed =
-        localStorage.getItem("appInstalled") ||
-        window.matchMedia("(display-mode: standalone)").matches;
+    const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
 
-    if (installed) {
+    if (isStandalone) {
 
         document.getElementById("installScreen").style.display = "none";
         document.getElementById("calculatorApp").style.display = "flex";
