@@ -1,4 +1,4 @@
-const CACHE_NAME = "calc-store-v2";
+const CACHE_NAME = "calc-store-v3";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
