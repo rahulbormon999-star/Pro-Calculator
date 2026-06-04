@@ -1873,7 +1873,7 @@ function solveSimul() {
   // install and cancel button and her function control 
   let deferredPrompt;
 
-window.addEventListener('beforeinstallprompt', (e) => {
+window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
 
@@ -1885,54 +1885,37 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
 document.getElementById("installBtn").addEventListener("click", async () => {
 
-    if (!deferredPrompt) return;
+    if (!deferredPrompt) {
+        history.back();
+        return;
+    }
 
     deferredPrompt.prompt();
 
     const choice = await deferredPrompt.userChoice;
 
     if (choice.outcome === "accepted") {
-
         localStorage.setItem("appInstalled", "yes");
-
-        document.getElementById("installScreen").style.display = "none";
-        document.getElementById("calculatorApp").style.display = "flex";
-
-        if (typeof init === "function") {
-            init();
-        }
-
-        // আগের পেজে ফিরে যাবে
-        setTimeout(() => {
-            history.back();
-        }, 300);
     }
+
+    history.back();
 });
 
 function cancelInstall() {
-
-    document.getElementById("installScreen").innerHTML =
-        "<h2 style='color:white'>App install required</h2>";
-
-    // আগের পেজে ফিরে যাবে
-    setTimeout(() => {
-        history.back();
-    }, 300);
+    history.back();
 }
 
 window.addEventListener("appinstalled", () => {
-
     localStorage.setItem("appInstalled", "yes");
-
-    // ইনস্টল হওয়ার পর আগের পেজে ফিরে যাবে
-    setTimeout(() => {
-        history.back();
-    }, 300);
 });
 
 window.onload = () => {
 
-    if (localStorage.getItem("appInstalled")) {
+    const installed =
+        localStorage.getItem("appInstalled") ||
+        window.matchMedia("(display-mode: standalone)").matches;
+
+    if (installed) {
 
         document.getElementById("installScreen").style.display = "none";
         document.getElementById("calculatorApp").style.display = "flex";
