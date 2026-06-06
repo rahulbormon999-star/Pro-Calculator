@@ -1,6 +1,6 @@
 {
   "name": "Devonix Calculator",
-  "short_name": "Calculator",
+  "short_name": "Pro-Calculator",
   "description": "Scientific Calculator by Devonix",
   "start_url": "index.html",
   "display": "standalone",
